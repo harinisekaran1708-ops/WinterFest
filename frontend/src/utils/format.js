@@ -1,0 +1,5 @@
+export const inr = (v) => '₹' + Number(v || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+export const inr0 = (v) => '₹' + Number(v || 0).toLocaleString('en-IN', { maximumFractionDigits: 0 })
+export const day = (d) => (d ? new Date(d + (d.length === 10 ? 'T00:00:00' : '')).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '')
+export const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random())
+export const statusLabel = (s) => ({ pending: 'Pending', submitted: 'Submitted', under_verification: 'Under verification', verified: 'Verified', rejected: 'Rejected' }[s] || s)

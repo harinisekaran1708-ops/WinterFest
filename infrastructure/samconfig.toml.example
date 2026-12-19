@@ -1,0 +1,9 @@
+# Copy to samconfig.toml (git-ignored) or run `sam deploy --guided` to generate it.
+version = 0.1
+[default.deploy.parameters]
+stack_name = "winterfest"
+resolve_s3 = true
+region = "ap-south-1"
+capabilities = "CAPABILITY_IAM"
+confirm_changeset = true
+parameter_overrides = "AppUrl=\"https://main.YOURAPPID.amplifyapp.com\" AllowedOrigin=\"https://main.YOURAPPID.amplifyapp.com\" NotificationsEnabled=\"true\""

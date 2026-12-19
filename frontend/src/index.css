@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+body {
+  @apply bg-night-950 text-slate-100 font-sans antialiased;
+  background-image: radial-gradient(900px 500px at 85% -10%, rgba(139,108,255,.25), transparent 60%),
+                    radial-gradient(700px 400px at -5% 10%, rgba(34,211,238,.14), transparent 60%);
+  background-attachment: fixed;
+}
+@layer components {
+  .glass { @apply rounded-2xl border border-white/10 bg-white/[0.05] backdrop-blur-md; }
+  .input { @apply w-full rounded-xl border border-white/15 bg-night-900/70 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-aurora-cyan focus:outline-none focus:ring-2 focus:ring-aurora-cyan/40; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aurora-cyan; }
+  .btn-primary { @apply btn bg-gradient-to-r from-aurora-violet to-indigo-500 text-white hover:brightness-110; }
+  .btn-ghost { @apply btn border border-white/15 bg-white/5 text-slate-100 hover:bg-white/10; }
+  .btn-danger { @apply btn border border-rose-400/40 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20; }
+  .label { @apply mb-1.5 block text-sm font-medium text-slate-300; }
+}
+@keyframes snowfall { to { transform: translateY(105vh); } }
+.snow i { position: fixed; top: -10px; width: 6px; height: 6px; border-radius: 9999px; background: #e8f1ff; opacity: .7; animation: snowfall linear infinite; pointer-events: none; }
+@keyframes seal-open { from { transform: scale(.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.reveal { animation: seal-open .4s ease-out; }
+@media (prefers-reduced-motion: reduce) { .snow { display: none; } .reveal { animation: none; } * { scroll-behavior: auto !important; } }
